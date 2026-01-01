@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sangkarrang Ocean Dive</title>
+<meta name="description" content="Sangkarrang Ocean Dive adalah komunitas konservasi laut yang berfokus pada restorasi terumbu karang dan pemberdayaan masyarakat pesisir Kepulauan Sangkarrang.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{color:#222;line-height:1.7}
+a{text-decoration:none}
+.container{width:90%;max-width:1100px;margin:auto}
+
+/* HEADER */
+header{background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:100}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700}
+.logo img{width:46px}
+nav a{margin-left:10px;color:#333;font-weight:500}
+nav a:hover{color:#0b7285}
+.menu-toggle{display:none;font-size:24px;cursor:pointer}
+
+/* HERO */
+.hero{
+background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") center/cover;
+color:#fff;padding:130px 0;text-align:center}
+.hero h1{font-size:44px;margin-bottom:15px}
+.hero p{font-size:18px;max-width:700px;margin:auto}
+.btn{display:inline-block;margin-top:25px;padding:12px 26px;background:#0b7285;color:#fff;border-radius:6px;font-weight:600}
+.btn:hover{background:#095c6b}
+
+/* SECTION */
+section{padding:80px 0;opacity:0;transform:translateY(30px);transition:.6s}
+section.visible{opacity:1;transform:none}
+.light{background:#f6f6f6}
+h2{color:#0b7285;margin-bottom:20px}
+p{margin-bottom:14px}
+
+/* KEGIATAN */
+.activity{margin-bottom:30px}
+.activity h3{margin-bottom:6px;color:#222}
+
+/* PROFIL KETUA */
+.leader-profile{display:flex;gap:40px;align-items:flex-start}
+.leader-photo img{width:220px;border-radius:14px;object-fit:cover}
+.leader-bio h3{margin-bottom:10px;color:#222}
+
+/* GALERI */
+.gallery-wrapper{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.gallery-slider{
+  overflow:hidden;
+  width:100%;
+}
+
+.gallery-track{
+  display:flex;
+  transition:transform .4s ease;
+}
+
+.gallery-track img{
+  width:100%;
+  max-width:320px;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-right:12px;
+}
+
+/* HP */
+@media(max-width:768px){
+  .gallery-track img{
+    max-width:260px;
+    height:160px;
+  }
+}
+
+
+/* FOOTER */
+footer{background:#111;color:#fff;text-align:center;padding:25px 0;font-size:14px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.nav{flex-direction:column}
+nav{display:none;flex-direction:column}
+nav.active{display:flex}
+.menu-toggle{display:block}
+.hero h1{font-size:34px}
+.leader-profile{flex-direction:column;text-align:center;align-items:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<div class="logo">
+<img src="logo.png" alt="SOD">
+<span>Sangkarrang Ocean Dive</span>
+</div>
+<div class="menu-toggle">☰</div>
+<nav>
+<a href="#about">Tentang</a>
+<a href="#activities">Kegiatan</a>
+<a href="#impact">Dampak</a>
+<a href="#gallery">Galeri</a>
+<a href="#contact">Kontak</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>Adopt Today, Let Reef Live Tomorrow</h1>
+<p>Komunitas konservasi laut yang bergerak langsung dalam restorasi terumbu karang dan penguatan peran pemuda pesisir.</p>
+<a href="#contact" class="btn">Dukung Konservasi</a>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<h2>Tentang Kami</h2>
+<p>Komunitas Sangkarrang Ocean Dive (SOD) merupakan wadah bagi pemuda yang memiliki kepedulian terhadap kelestarian terumbu karang umumnya di kepulauan sangkarrang dan khusunya di perairan pulau barrang lompo.Kelompok ini terbentuk dengan semangat untuk menjaga dan melestarikan ekosistem bawah laut, khususnya terumbu karang yang terancam oleh berbagai aktivitas manusia. Empat hal utama yang melatarbelakangi berdirinya kelompok ini adalah: Kesamaan Hobi: Anggota SOD berasal dari berbagai latar belakang, namun semuanya memiliki kesamaan hobi dalam hal menyelam (diving). Kecintaan mereka terhadap keindahan alam bawah laut, khususnya terumbu karang, menjadi motivasi utama dalam terbentuknya kelompok ini.</p>
+<br>
+<p>Kesamaan hobi ini memberikan dasar yang kuat untuk membangun rasa solidaritas dan kolaborasi di antara para anggotanya dalam melakukan aksi konservasi.Kebersamaan dalam Ikatan Kekeluargaan: SOD bukan hanya sekadar komunitas, tetapi juga keluarga besar yang saling mendukung. Anggota kelompok ini memiliki ikatan kekeluargaan yang erat, yang tercermin dalam cara mereka bekerja sama dalam berbagai kegiatan. Kebersamaan ini menjadi landasan untuk menghadapi tantangan dalam upaya konservasi dan memperkuat semangat mereka dalam menjaga ekosistem terumbu karang.Keresahan Terhadap Kegiatan-Kegiatan Destruktif Fishing: SOD didirikan karena adanya keresahan mendalam terhadap kegiatan destruktif dalam penangkapan ikan yang mengancam kelangsungan hidup terumbu karang.</p>
+<br>
+<p>Aktivitas seperti ilegal fishing dan penggunaan alat tangkap yang merusak menjadi salah satu masalah besar yang dihadapi oleh ekosistem laut khususnya terumbu karang. Keresahan ini mendorong para pemuda di SOD untuk turun langsung dan terlibat aktif dalam upaya konservasi.</p>
+<br>
+<p>Tanggung Jawab Moral sebagai Generasi Muda: Sebagai generasi muda, anggota SOD merasa memiliki tanggung jawab moral untuk menjaga kelestarian alam. Mereka menyadari bahwa masa depan keberlanjutan ekosistem laut sangat bergantung pada tindakan yang diambil saat ini. Oleh karena itu, mereka berkomitmen untuk menjaga dan melestarikan terumbu karang agar bisa diwariskan kepada generasi mendatang.</p>
+<br>
+<p>Dengan semangat kebersamaan, kesadaran yang tinggi, dan komitmen untuk melestarikan lingkungan, SOD berharap dapat memberikan dampak positif bagi keberlanjutan ekosistem terumbu karang di Indonesia. Kelompok ini berharap bisa menginspirasi lebih banyak generasi muda untuk terlibat dalam konservasi alam, mengurangi kerusakan akibat kegiatan destruktif fishing, serta menjadi contoh bagi komunitas lainnya dalam hal pelestarian laut.</p>
+<br>
+<section id="leader">
+<div class="container leader-profile">
+<div class="leader-photo">
+<img src="foto ketua.jpeg" alt="Ketua Komunitas SOD">
+</div>
+<div class="leader-bio">
+<h2>Profil Ketua Komunitas</h2>
+<h3>Syahrul Harijo</h3>
+<p>Syahrul Harijo merupakan seorang scientific diver dan pegiat konservasi pesisir yang aktif terlibat dalam upaya perlindungan dan restorasi terumbu karang. Dengan pengalaman lapangan dalam pemantauan ekosistem laut, ia memandang konservasi bukan sekadar kegiatan teknis, melainkan upaya membangun hubungan berkelanjutan antara manusia dan alam.</p>
+<p>Di bawah kepemimpinannya, Sangkarrang Ocean Dive berkembang sebagai komunitas pemuda yang fokus pada edukasi, restorasi, dan kolaborasi lintas pihak guna memperkuat praktik konservasi berbasis masyarakat.</p>
+</div>
+</div>
+</section>
+<br>
+            <h3>Visi dan Misi:</h3>
+            <br>
+            <h3>Visi:</h3>
+            <p>
+                Menjadi komunitas pemuda yang aktif, peduli, dan berkontribusi dalam melestarikan ekosistem terumbu karang melalui kegiatan konservasi yang inovatif dan berbasis kolaborasi.
+            </p>
+            <br>
+            <h3>Misi:</h3>
+            <p>
+                1.	Menjadi pionir dalam kampanye konservasi terumbu karang dan kelestarian laut, khususnya di kalangan pemuda.
+            </p>
+            <p>
+                2.	Membangun kesadaran masyarakat tentang pentingnya menjaga terumbu karang dan dampak negatif dari kegiatan destruktif fishing.
+            </p>
+            <p>
+                3.	Melakukan kegiatan konservasi seperti restorasi terumbu karang dan monitoring ekosistem laut secara berkelanjutan.
+            </p>
+            <p>
+                4.	Berkolaborasi dengan berbagai pihak, termasuk pemerintah, LSM, dan masyarakat lokal, untuk mendukung pelestarian terumbu karang.
+            </p>
+</div>
+</section>
+
+<section id="activities" class="light">
+<div class="container">
+<h2>Kegiatan Utama</h2>
+
+<div class="activity">
+<h3>1. Pembibitan Karang (Vertical Artificial Reef)</h3>
+<p>Membangun dan merawat area pembibitan karang sebagai sumber penyedia bibit untuk mendukung kegiatan restorasi, sekaligus mengurangi pengambilan karang dari alam.</p>
+</div>
+
+<div class="activity">
+<h3>2. Restorasi Terumbu Karang</h3>
+<p>Melakukan transplantasi karang dan pemasangan struktur terumbu buatan pada area terumbu yang mengalami degradasi.</p>
+</div>
+
+<div class="activity">
+<h3>3. Edukasi dan Kampanye Lingkungan</h3>
+<p>Meningkatkan kesadaran masyarakat melalui edukasi konservasi, kampanye media, dan kegiatan lapangan yang melibatkan generasi muda.</p>
+</div>
+
+<div class="activity">
+<h3>4. Pengawasan dan Pemantauan Ekosistem Laut</h3>
+<p>Melakukan monitoring rutin kondisi terumbu karang untuk mendeteksi perubahan ekosistem akibat faktor alami maupun aktivitas manusia.</p>
+</div>
+
+<div class="activity">
+<h3>5. Apartemen Fish</h3>
+<p>Pembangunan rumpon buatan untuk menyediakan habitat ikan serta mendukung keberlanjutan sumber daya perikanan dan nelayan lokal.</p>
+</div>
+
+</div>
+</section>
+
+<section id="impact">
+<div class="container">
+<h2>Dampak Kegiatan</h2>
+<p>
+Pelaksanaan berbagai kegiatan konservasi yang dilakukan oleh Sangkarrang Ocean Dive menunjukkan kontribusi positif terhadap upaya pemulihan ekosistem terumbu karang di Kepulauan Sangkarrang. Kegiatan pembibitan karang dan restorasi terumbu karang berperan dalam menyediakan sumber bibit alternatif serta mendukung proses rehabilitasi pada lokasi terumbu karang yang mengalami degradasi.
+</p>
+<p>
+Kegiatan pemantauan ekosistem laut yang dilakukan secara berkala memberikan informasi mengenai kondisi dan perubahan terumbu karang, baik yang disebabkan oleh faktor alami maupun aktivitas antropogenik. Informasi tersebut menjadi dasar dalam evaluasi efektivitas kegiatan restorasi serta perencanaan tindak lanjut konservasi yang lebih terarah.
+</p>
+<p>
+Selain dampak ekologis, kegiatan edukasi dan kampanye lingkungan yang dilaksanakan berkontribusi dalam meningkatkan pengetahuan dan kesadaran masyarakat, khususnya generasi muda dan masyarakat pesisir, terhadap pentingnya pelestarian terumbu karang. Peningkatan partisipasi masyarakat dalam kegiatan konservasi mencerminkan penguatan pendekatan konservasi berbasis masyarakat.
+</p>
+<p>
+Secara keseluruhan, rangkaian kegiatan Sangkarrang Ocean Dive tidak hanya berfokus pada aspek pemulihan ekosistem laut, tetapi juga pada pembangunan kapasitas sosial yang mendukung keberlanjutan pengelolaan terumbu karang dalam jangka panjang.
+</p>
+</div>
+</section>
+
+<section id="gallery" class="light">
+<div class="container">
+<h2>Galeri Restorasi</h2>
+<p>Dokumentasi kegiatan restorasi terumbu karang Sangkarrang Ocean Dive.</p>
+
+<div class="gallery-wrapper">
+<button class="slide-btn left">&#10094;</button>
+
+<div class="gallery-slider">
+  <div class="gallery-track">
+    <img src="foto 1.jpg" alt="Restorasi 1">
+    <img src="gallery2.jpg" alt="Restorasi 2">
+    <img src="gallery3.jpg" alt="Restorasi 3">
+    <img src="gallery4.jpg" alt="Restorasi 4">
+    <img src="gallery5.jpg" alt="Restorasi 5">
+  </div>
+</div>
+
+<button class="slide-btn right">&#10095;</button>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<h2>Kontak</h2>
+<p>Email: sangkarrangoceandive@gmail.com</p>
+<p>Instagram: @sangkarrangoceandive</p>
+</div>
+</section>
+
+<footer>
+<p>© 2025 Sangkarrang Ocean Dive</p>
+</footer>
+
+<script>
+const toggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('nav');
+toggle.onclick=()=>nav.classList.toggle('active');
+
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{
+sections.forEach(s=>{
+if(s.getBoundingClientRect().top<window.innerHeight-100){
+s.classList.add('visible');
+}
+});
+});
+</script>
+
+</body>
+</html>
