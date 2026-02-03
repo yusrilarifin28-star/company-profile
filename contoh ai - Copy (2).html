@@ -1,228 +1,1000 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Sangkarrang Ocean Dive</title>
-<meta name="description" content="Sangkarrang Ocean Dive adalah komunitas konservasi laut yang berfokus pada restorasi terumbu karang dan pemberdayaan masyarakat pesisir Kepulauan Sangkarrang.">
-
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-body{color:#222;line-height:1.7}
-a{text-decoration:none}
-.container{width:90%;max-width:1100px;margin:auto}
+  :root {
+    --navy: #0a1628;
+    --deep: #0d2137;
+    --ocean: #1a4f7a;
+    --teal: #2a9d8f;
+    --teal-light: #3fbfb0;
+    --sand: #e8dfd0;
+    --cream: #f5f0e8;
+    --coral: #e76f51;
+    --coral-light: #f4a261;
+    --white: #ffffff;
+    --text-light: rgba(255,255,255,0.85);
+    --text-muted: rgba(255,255,255,0.55);
+  }
 
-/* HEADER */
-header{background:#fff;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:100}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:700}
-.logo img{width:46px}
-nav a{margin-left:20px;color:#333;font-weight:500}
-nav a:hover{color:#0b7285}
-.menu-toggle{display:none;font-size:24px;cursor:pointer}
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-/* HERO */
-.hero{
-background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") center/cover;
-color:#fff;padding:130px 0;text-align:center}
-.hero h1{font-size:44px;margin-bottom:15px}
-.hero p{font-size:18px;max-width:700px;margin:auto}
-.btn{display:inline-block;margin-top:25px;padding:12px 26px;background:#0b7285;color:#fff;border-radius:6px;font-weight:600}
-.btn:hover{background:#095c6b}
+  html {
+    scroll-behavior: smooth;
+  }
 
-/* SECTION */
-section{padding:80px 0;opacity:0;transform:translateY(30px);transition:.6s}
-section.visible{opacity:1;transform:none}
-.light{background:#f6f6f6}
-h2{color:#0b7285;margin-bottom:20px}
-p{margin-bottom:14px}
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 
-/* KEGIATAN */
-.activity{margin-bottom:30px}
-.activity h3{margin-bottom:6px;color:#222}
 
-/* PROFIL KETUA */
-.leader-profile{display:flex;gap:40px;align-items:flex-start}
-.leader-photo img{width:220px;border-radius:14px;object-fit:cover}
-.leader-bio h3{margin-bottom:10px;color:#222}
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 22px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(14px);
+    padding: 14px 48px;
+    border-bottom: 1px solid rgba(42,157,143,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal-light); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--teal-light);
+    transition: width 0.35s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-links a:hover::after { width: 100%; }
 
-/* FOOTER */
-footer{background:#111;color:#fff;text-align:center;padding:25px 0;font-size:14px}
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10,22,40,0.15) 0%, rgba(10,22,40,0.55) 60%, var(--navy) 100%),
+      linear-gradient(135deg, #0d2137 0%, #1a4f7a 40%, #0a3d5c 70%, #0d2137 100%);
+    background-size: cover;
+  }
 
-/* RESPONSIVE */
-@media(max-width:768px){
-.nav{flex-direction:column}
-nav{display:none;flex-direction:column}
-nav.active{display:flex}
-.menu-toggle{display:block}
-.hero h1{font-size:34px}
-.leader-profile{flex-direction:column;text-align:center;align-items:center}
-}
+  .hero-bg::before,
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+  }
+  .hero-bg::before {
+    width: 700px; height: 700px;
+    background: var(--teal);
+    top: -200px; right: -150px;
+    animation: float1 12s ease-in-out infinite;
+  }
+  .hero-bg::after {
+    width: 500px; height: 500px;
+    background: var(--ocean);
+    bottom: -180px; left: -100px;
+    animation: float2 15s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(-60px,80px) scale(1.1); }
+  }
+  @keyframes float2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(70px,-50px) scale(1.08); }
+  }
+
+  .bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.28), transparent 60%);
+    border: 1px solid rgba(255,255,255,0.12);
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) translateX(0); opacity: 0.7; }
+    50%  { transform: translateY(-50vh) translateX(18px); opacity: 0.5; }
+    100% { transform: translateY(-100vh) translateX(-10px); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    padding: 0 24px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: '─';
+    margin: 0 10px;
+    opacity: 0.5;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal-light);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal);
+    color: var(--white);
+    text-decoration: none;
+    padding: 15px 34px;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px rgba(42,157,143,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 32px rgba(42,157,143,0.45);
+  }
+  .btn-primary svg { width: 18px; height: 18px; transition: transform 0.3s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--teal-light), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 1; transform: scaleY(1); }
+    50%     { opacity: 0.4; transform: scaleY(0.6); }
+  }
+  section { position: relative; }
+  .section-label {
+    font-size: 0.73rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+  .section-subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 580px;
+  }
+
+
+  .about {
+    background: var(--navy);
+    padding: 130px 48px;
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: linear-gradient(145deg, rgba(26,79,122,0.6), rgba(13,33,55,0.9));
+    border: 1px solid rgba(42,157,143,0.2);
+    border-radius: 24px;
+    padding: 52px 40px;
+    backdrop-filter: blur(8px);
+  }
+  .about-card-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--teal), var(--ocean));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+  }
+  .about-card-icon svg { width: 26px; height: 26px; color: var(--white); }
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  .about-card p {
+    color: var(--text-light);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,157,143,0.15), transparent 70%);
+    top: -60px; right: -60px;
+    pointer-events: none;
+  }
+
+  .about-text .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+  }
+  .pillar {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .pillar h4 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .pillar p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+
+  .activities {
+    background: linear-gradient(180deg, var(--navy) 0%, #0f1e30 100%);
+    padding: 130px 48px;
+  }
+  .activities-header {
+    max-width: 1100px;
+    margin: 0 auto 72px;
+    text-align: center;
+  }
+  .activities-header .section-subtitle { margin: 0 auto; }
+
+  .activities-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .activity-card {
+    background: rgba(13,33,55,0.7);
+    border: 1px solid rgba(42,157,143,0.15);
+    border-radius: 20px;
+    padding: 38px 30px;
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .activity-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s;
+  }
+  .activity-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(42,157,143,0.4);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+  .activity-card:hover::before { transform: scaleX(1); }
+
+  .activity-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: rgba(42,157,143,0.25);
+    position: absolute;
+    top: 22px; right: 28px;
+  }
+  .activity-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, rgba(42,157,143,0.2), rgba(26,79,122,0.3));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+  }
+  .activity-icon svg { width: 22px; height: 22px; color: var(--teal-light); }
+  .activity-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.08rem;
+    margin-bottom: 10px;
+  }
+  .activity-card p {
+    color: var(--text-muted);
+    font-size: 0.87rem;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+ 
+  .leader {
+    background: var(--deep);
+    padding: 130px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .leader::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,157,143,0.08), transparent 65%);
+    top: -200px; left: -200px;
+  }
+  .leader-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 72px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .leader-avatar {
+    width: 260px; height: 260px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #1a4f7a, #0d2137);
+    border: 2px solid rgba(42,157,143,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .leader-avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: rgba(42,157,143,0.4);
+  }
+  .leader-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(10,22,40,0.6));
+  }
+  .leader-info .section-label { margin-bottom: 8px; }
+  .leader-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 6px;
+  }
+  .leader-role {
+    color: var(--teal-light);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 22px;
+    font-weight: 500;
+  }
+  .leader-info p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+ 
+  .impact {
+    background: linear-gradient(180deg, #0f1e30 0%, var(--navy) 100%);
+    padding: 130px 48px;
+  }
+  .impact-header {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    text-align: center;
+  }
+  .impact-header .section-subtitle { margin: 0 auto; }
+  .impact-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .impact-card {
+    background: rgba(13,33,55,0.55);
+    border: 1px solid rgba(42,157,143,0.12);
+    border-radius: 22px;
+    padding: 44px 32px;
+    text-align: center;
+  }
+  .impact-icon-wrap {
+    width: 68px; height: 68px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(42,157,143,0.15), rgba(26,79,122,0.25));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .impact-icon-wrap svg { width: 30px; height: 30px; color: var(--teal-light); }
+  .impact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  .impact-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+
+  .vision-banner {
+    position: relative;
+    padding: 100px 48px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d3b5e 0%, #1a5f8a 50%, #0d3b5e 100%);
+  }
+  .vision-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.015) 60px,
+      rgba(255,255,255,0.015) 120px
+    );
+  }
+  .vision-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .vision-inner .section-label { text-align: center; }
+  .vision-inner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    margin-bottom: 28px;
+    line-height: 1.25;
+  }
+  .mission-list {
+    list-style: none;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .mission-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    color: var(--text-light);
+    font-size: 0.93rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .mission-list li .check {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(42,157,143,0.2);
+    border: 1px solid rgba(42,157,143,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .mission-list li .check svg { width: 12px; height: 12px; color: var(--teal-light); }
+
+  
+  .contact {
+    background: var(--navy);
+    padding: 120px 48px 80px;
+  }
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .contact-inner .section-subtitle { margin: 0 auto 48px; }
+  .contact-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .contact-card {
+    background: rgba(13,33,55,0.6);
+    border: 1px solid rgba(42,157,143,0.18);
+    border-radius: 16px;
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    color: var(--white);
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    min-width: 240px;
+  }
+  .contact-card:hover {
+    border-color: rgba(42,157,143,0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  }
+  .contact-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--teal), var(--ocean));
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-card-icon svg { width: 20px; height: 20px; color: var(--white); }
+  .contact-card-text { text-align: left; }
+  .contact-card-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .contact-card-value {
+    font-size: 0.92rem;
+    font-weight: 400;
+  }
+
+
+  footer {
+    background: #070f1c;
+    border-top: 1px solid rgba(42,157,143,0.1);
+    padding: 36px 48px;
+    text-align: center;
+  }
+  footer p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  footer .footer-logo span { color: var(--teal-light); }
+
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  
+  @media (max-width: 900px) {
+    .about-inner { grid-template-columns: 1fr; gap: 50px; }
+    .activities-grid { grid-template-columns: repeat(2, 1fr); }
+    .leader-inner { grid-template-columns: 1fr; text-align: center; }
+    .leader-avatar { margin: 0 auto; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 0.78rem; }
+    .about, .activities, .leader, .impact, .contact { padding: 90px 24px; }
+    .activities-grid, .impact-grid { grid-template-columns: 1fr; }
+    .contact-cards { flex-direction: column; align-items: center; }
+  }
 </style>
 </head>
-
 <body>
 
-<header>
-<div class="container nav">
-<div class="logo">
-<img src="logo.png" alt="SOD">
-<span>Sangkarrang Ocean Dive</span>
-</div>
-<div class="menu-toggle">☰</div>
-<nav>
-<a href="#about">Tentang</a>
-<a href="#activities">Kegiatan</a>
-<a href="#leader">Ketua</a>
-<a href="#impact">Dampak</a>
-<a href="#gallery">Galeri</a>
-<a href="#contact">Kontak</a>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Sangkarrang <span>Ocean Dive</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#activities">Kegiatan</a></li>
+    <li><a href="#leader">Ketua</a></li>
+    <li><a href="#impact">Dampak</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
 </nav>
-</div>
-</header>
 
-<section class="hero">
-<div class="container">
-<h1>Adopt Today, Let Reef Live Tomorrow</h1>
-<p>Komunitas konservasi laut yang bergerak langsung dalam restorasi terumbu karang dan penguatan peran pemuda pesisir.</p>
-<a href="#contact" class="btn">Dukung Konservasi</a>
-</div>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Komunitas Konservasi Laut</div>
+    <h1>Adopt Today,<br/><em>Let Reef Live Tomorrow</em></h1>
+    <p class="hero-desc">Komunitas pemuda yang bergerak langsung dalam restorasi terumbu karang dan penguatan peran generasi muda pesisir di Kepulauan Sangkarrang.</p>
+    <a href="#about" class="btn-primary">
+      Kenali Kami
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
 </section>
 
-<section id="about">
-<div class="container">
-<h2>Tentang Kami</h2>
-<p>Komunitas Sangkarrang Ocean Dive (SOD) merupakan wadah bagi pemuda yang memiliki kepedulian terhadap kelestarian terumbu karang umumnya di kepulauan sangkarrang dan khusunya di perairan pulau barrang lompo.Kelompok ini terbentuk dengan semangat untuk menjaga dan melestarikan ekosistem bawah laut, khususnya terumbu karang yang terancam oleh berbagai aktivitas manusia. Empat hal utama yang melatarbelakangi berdirinya kelompok ini adalah: Kesamaan Hobi: Anggota SOD berasal dari berbagai latar belakang, namun semuanya memiliki kesamaan hobi dalam hal menyelam (diving). Kecintaan mereka terhadap keindahan alam bawah laut, khususnya terumbu karang, menjadi motivasi utama dalam terbentuknya kelompok ini.</p>
-<br>
-<p>Kesamaan hobi ini memberikan dasar yang kuat untuk membangun rasa solidaritas dan kolaborasi di antara para anggotanya dalam melakukan aksi konservasi.Kebersamaan dalam Ikatan Kekeluargaan: SOD bukan hanya sekadar komunitas, tetapi juga keluarga besar yang saling mendukung. Anggota kelompok ini memiliki ikatan kekeluargaan yang erat, yang tercermin dalam cara mereka bekerja sama dalam berbagai kegiatan. Kebersamaan ini menjadi landasan untuk menghadapi tantangan dalam upaya konservasi dan memperkuat semangat mereka dalam menjaga ekosistem terumbu karang.Keresahan Terhadap Kegiatan-Kegiatan Destruktif Fishing: SOD didirikan karena adanya keresahan mendalam terhadap kegiatan destruktif dalam penangkapan ikan yang mengancam kelangsungan hidup terumbu karang.</p>
-<br>
-<p>Aktivitas seperti ilegal fishing dan penggunaan alat tangkap yang merusak menjadi salah satu masalah besar yang dihadapi oleh ekosistem laut khususnya terumbu karang. Keresahan ini mendorong para pemuda di SOD untuk turun langsung dan terlibat aktif dalam upaya konservasi.</p>
-<br>
-<p>Tanggung Jawab Moral sebagai Generasi Muda: Sebagai generasi muda, anggota SOD merasa memiliki tanggung jawab moral untuk menjaga kelestarian alam. Mereka menyadari bahwa masa depan keberlanjutan ekosistem laut sangat bergantung pada tindakan yang diambil saat ini. Oleh karena itu, mereka berkomitmen untuk menjaga dan melestarikan terumbu karang agar bisa diwariskan kepada generasi mendatang.</p>
-<br>
-<p>Dengan semangat kebersamaan, kesadaran yang tinggi, dan komitmen untuk melestarikan lingkungan, SOD berharap dapat memberikan dampak positif bagi keberlanjutan ekosistem terumbu karang di Indonesia. Kelompok ini berharap bisa menginspirasi lebih banyak generasi muda untuk terlibat dalam konservasi alam, mengurangi kerusakan akibat kegiatan destruktif fishing, serta menjadi contoh bagi komunitas lainnya dalam hal pelestarian laut.</p>
-<br>
-            <h3>Visi dan Misi:</h3>
-            <br>
-            <h3>Visi:</h3>
-            <p>
-                Menjadi komunitas pemuda yang aktif, peduli, dan berkontribusi dalam melestarikan ekosistem terumbu karang melalui kegiatan konservasi yang inovatif dan berbasis kolaborasi.
-            </p>
-            <br>
-            <h3>Misi:</h3>
-            <p>
-                1.	Menjadi pionir dalam kampanye konservasi terumbu karang dan kelestarian laut, khususnya di kalangan pemuda.
-            </p>
-            <p>
-                2.	Membangun kesadaran masyarakat tentang pentingnya menjaga terumbu karang dan dampak negatif dari kegiatan destruktif fishing.
-            </p>
-            <p>
-                3.	Melakukan kegiatan konservasi seperti restorasi terumbu karang dan monitoring ekosistem laut secara berkelanjutan.
-            </p>
-            <p>
-                4.	Berkolaborasi dengan berbagai pihak, termasuk pemerintah, LSM, dan masyarakat lokal, untuk mendukung pelestarian terumbu karang.
-            </p>
-</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Komunitas Peduli Laut</h3>
+        <p>Wadah bagi pemuda yang memiliki kepedulian terhadap kelestarian terumbu karang di perairan Pulau Barrang Lompo dan Kepulauan Sangkarrang.</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="reveal">
+        <div class="section-label">Tentang Kami</div>
+        <h2 class="section-title">Semangat Muda untuk<br/>Masa Depan Laut</h2>
+        <p class="section-subtitle">Sangkarrang Ocean Dive lahir dari empat pilar utama yang menyatukan para pemuda dalam misi pelestarian ekosistem bawah laut.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal reveal-delay-1">
+          <div class="pillar-num">01</div>
+          <div>
+            <h4>Kesamaan Hobi</h4>
+            <p>Kecintaan bersama terhadap dunia bawah laut dan olahraga menyelam menjadi fondasi solidaritas komunitas.</p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-2">
+          <div class="pillar-num">02</div>
+          <div>
+            <h4>Ikatan Kekeluargaan</h4>
+            <p>Lebih dari sekadar komunitas — SOD adalah keluarga besar yang saling mendukung dalam setiap langkah konservasi.</p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-3">
+          <div class="pillar-num">03</div>
+          <div>
+            <h4>Keresahan Destruktif Fishing</h4>
+            <p>Keprihatinan mendalam terhadap praktik penangkapan ikan ilegal yang mengancam kelangsungan terumbu karang.</p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-4">
+          <div class="pillar-num">04</div>
+          <div>
+            <h4>Tanggung Jawab Moral</h4>
+            <p>Kesadaran generasi muda bahwa masa depan ekosistem laut bergantung pada tindakan nyata yang diambil hari ini.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="activities" class="light">
-<div class="container">
-<h2>Kegiatan Utama</h2>
 
-<div class="activity">
-<h3>1. Pembibitan Karang (Vertical Artificial Reef)</h3>
-<p>Membangun dan merawat area pembibitan karang sebagai sumber penyedia bibit untuk mendukung kegiatan restorasi, sekaligus mengurangi pengambilan karang dari alam.</p>
-</div>
-
-<div class="activity">
-<h3>2. Restorasi Terumbu Karang</h3>
-<p>Melakukan transplantasi karang dan pemasangan struktur terumbu buatan pada area terumbu yang mengalami degradasi.</p>
-</div>
-
-<div class="activity">
-<h3>3. Edukasi dan Kampanye Lingkungan</h3>
-<p>Meningkatkan kesadaran masyarakat melalui edukasi konservasi, kampanye media, dan kegiatan lapangan yang melibatkan generasi muda.</p>
-</div>
-
-<div class="activity">
-<h3>4. Pengawasan dan Pemantauan Ekosistem Laut</h3>
-<p>Melakukan monitoring rutin kondisi terumbu karang untuk mendeteksi perubahan ekosistem akibat faktor alami maupun aktivitas manusia.</p>
-</div>
-
-<div class="activity">
-<h3>5. Apartemen Fish</h3>
-<p>Pembangunan rumpon buatan untuk menyediakan habitat ikan serta mendukung keberlanjutan sumber daya perikanan dan nelayan lokal.</p>
-</div>
-
-</div>
+<section class="activities" id="activities">
+  <div class="activities-header reveal">
+    <div class="section-label">Kegiatan Utama</div>
+    <h2 class="section-title">Aksi Nyata di Lapangan</h2>
+    <p class="section-subtitle">Lima program inti yang menggerakkan upaya konservasi SOD secara berkelanjutan.</p>
+  </div>
+  <div class="activities-grid">
+    <div class="activity-card reveal reveal-delay-1">
+      <span class="activity-number">01</span>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Pembibitan Karang</h3>
+      <p>Vertical Artificial Reef — membangun dan merawat area pembibitan sebagai sumber bibit untuk mendukung restorasi berkelanjutan.</p>
+    </div>
+    <div class="activity-card reveal reveal-delay-2">
+      <span class="activity-number">02</span>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Restorasi Terumbu Karang</h3>
+      <p>Transplantasi karang dan pemasangan struktur terumbu buatan pada area yang mengalami degradasi ekosistem.</p>
+    </div>
+    <div class="activity-card reveal reveal-delay-3">
+      <span class="activity-number">03</span>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Edukasi & Kampanye</h3>
+      <p>Meningkatkan kesadaran masyarakat melalui kampanye media dan kegiatan lapangan yang melibatkan generasi muda.</p>
+    </div>
+    <div class="activity-card reveal reveal-delay-1">
+      <span class="activity-number">04</span>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <h3>Pemantauan Ekosistem</h3>
+      <p>Monitoring rutin kondisi terumbu karang untuk mendeteksi perubahan akibat faktor alami maupun aktivitas manusia.</p>
+    </div>
+    <div class="activity-card reveal reveal-delay-2">
+      <span class="activity-number">05</span>
+      <div class="activity-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      </div>
+      <h3>Apartemen Fish</h3>
+      <p>Pembangunan rumpon buatan untuk menyediakan habitat ikan dan mendukung keberlanjutan sumber daya perikanan lokal.</p>
+    </div>
+  </div>
 </section>
 
-<section id="leader">
-<div class="container leader-profile">
-<div class="leader-photo">
-<img src="foto ketua.jpeg" alt="Ketua Komunitas SOD">
-</div>
-<div class="leader-bio">
-<h2>Profil Ketua Komunitas</h2>
-<h3>Syahrul Harijo</h3>
-<p>Syahrul Harijo merupakan seorang scientific diver dan pegiat konservasi pesisir yang aktif terlibat dalam upaya perlindungan dan restorasi terumbu karang. Dengan pengalaman lapangan dalam pemantauan ekosistem laut, ia memandang konservasi bukan sekadar kegiatan teknis, melainkan upaya membangun hubungan berkelanjutan antara manusia dan alam.</p>
-<p>Di bawah kepemimpinannya, Sangkarrang Ocean Dive berkembang sebagai komunitas pemuda yang fokus pada edukasi, restorasi, dan kolaborasi lintas pihak guna memperkuat praktik konservasi berbasis masyarakat.</p>
-</div>
-</div>
+
+<section class="vision-banner">
+  <div class="vision-inner reveal">
+    <div class="section-label">Visi & Misi</div>
+    <h2>Komunitas aktif yang berkontribusi dalam<br/>melestarikan ekosistem terumbu karang</h2>
+    <ul class="mission-list">
+      <li>
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        Menjadi pionir dalam kampanye konservasi terumbu karang dan kelestarian laut di kalangan pemuda.
+      </li>
+      <li>
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        Membangun kesadaran masyarakat tentang pentingnya menjaga terumbu karang dari kegiatan destruktif.
+      </li>
+      <li>
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        Melakukan restorasi terumbu karang dan monitoring ekosistem laut secara berkelanjutan.
+      </li>
+      <li>
+        <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        Berkolaborasi dengan pemerintah, LSM, dan masyarakat lokal untuk pelestarian terumbu karang.
+      </li>
+    </ul>
+  </div>
 </section>
 
-<section id="impact" class="light">
-<div class="container">
-<h2>Dampak Kegiatan</h2>
-<p>
-Pelaksanaan berbagai kegiatan konservasi yang dilakukan oleh Sangkarrang Ocean Dive menunjukkan kontribusi positif terhadap upaya pemulihan ekosistem terumbu karang di Kepulauan Sangkarrang. Kegiatan pembibitan karang dan restorasi terumbu karang berperan dalam menyediakan sumber bibit alternatif serta mendukung proses rehabilitasi pada lokasi terumbu karang yang mengalami degradasi.
-</p>
-<p>
-Kegiatan pemantauan ekosistem laut yang dilakukan secara berkala memberikan informasi mengenai kondisi dan perubahan terumbu karang, baik yang disebabkan oleh faktor alami maupun aktivitas antropogenik. Informasi tersebut menjadi dasar dalam evaluasi efektivitas kegiatan restorasi serta perencanaan tindak lanjut konservasi yang lebih terarah.
-</p>
-<p>
-Selain dampak ekologis, kegiatan edukasi dan kampanye lingkungan yang dilaksanakan berkontribusi dalam meningkatkan pengetahuan dan kesadaran masyarakat, khususnya generasi muda dan masyarakat pesisir, terhadap pentingnya pelestarian terumbu karang. Peningkatan partisipasi masyarakat dalam kegiatan konservasi mencerminkan penguatan pendekatan konservasi berbasis masyarakat.
-</p>
-<p>
-Secara keseluruhan, rangkaian kegiatan Sangkarrang Ocean Dive tidak hanya berfokus pada aspek pemulihan ekosistem laut, tetapi juga pada pembangunan kapasitas sosial yang mendukung keberlanjutan pengelolaan terumbu karang dalam jangka panjang.
-</p>
-</div>
+
+<section class="leader" id="leader">
+  <div class="leader-inner">
+    <div class="leader-avatar reveal">
+      <span class="leader-avatar-initials">SH</span>
+    </div>
+    <div class="leader-info reveal reveal-delay-1">
+      <div class="section-label">Ketua Komunitas</div>
+      <h2>Syahrul Harijo</h2>
+      <div class="leader-role">Scientific Diver & Pegiat Konservasi Pesisir</div>
+      <p>Dengan pengalaman lapangan dalam pemantauan ekosistem laut, Syahrul memandang konservasi bukan sekadar kegiatan teknis, melainkan upaya membangun hubungan berkelanjutan antara manusia dan alam. Di bawah kepemimpinannya, Sangkarrang Ocean Dive berkembang sebagai komunitas yang fokus pada edukasi, restorasi, dan kolaborasi lintas pihak.</p>
+    </div>
+  </div>
 </section>
 
-<section id="gallery">
-<div class="container">
-<h2>Galeri Restorasi</h2>
-<p>Dokumentasi kegiatan restorasi terumbu karang dan aktivitas lapangan SOD.</p>
-</div>
+
+<section class="impact" id="impact">
+  <div class="impact-header reveal">
+    <div class="section-label">Dampak Kegiatan</div>
+    <h2 class="section-title">Kontribusi Nyata untuk Laut</h2>
+    <p class="section-subtitle">Setiap aksi konservasi SOD membawa perubahan positif bagi ekosistem dan masyarakat pesisir.</p>
+  </div>
+  <div class="impact-grid">
+    <div class="impact-card reveal reveal-delay-1">
+      <div class="impact-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h3>Pemulihan Ekosistem</h3>
+      <p>Pembibitan dan restorasi karang menyediakan sumber bibit alternatif dan mendukung rehabilitasi terumbu yang terdegradasi.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-2">
+      <span class="impact-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M11 7v4l3 2"/></svg>
+      </span>
+      <h3>Data Monitoring</h3>
+      <p>Pemantauan berkala menghasilkan informasi akurat tentang kondisi ekosistem sebagai dasar perencanaan konservasi.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-3">
+      <div class="impact-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      </div>
+      <h3>Kapasitas Sosial</h3>
+      <p>Edukasi dan kampanye meningkatkan partisipasi masyarakat pesisir dan memperkuat pendekatan konservasi berbasis komunitas.</p>
+    </div>
+  </div>
 </section>
 
-<section id="contact" class="light">
-<div class="container">
-<h2>Kontak</h2>
-<p>Email: sangkarrangoceandive@gmail.com</p>
-<p>Instagram: @sangkarrangoceandive</p>
-</div>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Kontak</div>
+      <h2 class="section-title">Mari Bersama Menjaga Laut</h2>
+      <p class="section-subtitle">Bergabung dengan SOD dan jadilah bagian dari perubahan positif untuk ekosistem terumbu karang.</p>
+    </div>
+    <div class="contact-cards reveal reveal-delay-1">
+      <a href="mailto:sangkarrangoceandive@gmail.com" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-card-text">
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-value">sangkarrangoceandive@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/sangkarrangoceandive" target="_blank" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <div class="contact-card-text">
+          <div class="contact-card-label">Instagram</div>
+          <div class="contact-card-value">@sangkarrangoceandive</div>
+        </div>
+      </a>
+    </div>
+  </div>
 </section>
+
 
 <footer>
-<p>© 2025 Sangkarrang Ocean Dive</p>
+  <div class="footer-logo">Sangkarrang <span>Ocean Dive</span></div>
+  <p>© 2025 Sangkarrang Ocean Dive — Komunitas Konservasi Laut</p>
 </footer>
 
 <script>
-const toggle=document.querySelector('.menu-toggle');
-const nav=document.querySelector('nav');
-toggle.onclick=()=>nav.classList.toggle('active');
 
-const sections=document.querySelectorAll('section');
-window.addEventListener('scroll',()=>{
-sections.forEach(s=>{
-if(s.getBoundingClientRect().top<window.innerHeight-100){
-s.classList.add('visible');
-}
+(function(){
+  const c = document.getElementById('bubbles');
+  for(let i=0;i<18;i++){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const s = 6 + Math.random()*22;
+    b.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-${s}px;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;`;
+    c.appendChild(b);
+  }
+})();
+
+window.addEventListener('scroll', ()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
 });
+
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
 });
 </script>
-
 </body>
 </html>
